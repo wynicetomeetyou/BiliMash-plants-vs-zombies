@@ -1,0 +1,115 @@
+html, body, #canvas { background: transparent; }
+html, body { width: 900px; height: 600px; margin: 0; overflow: hidden; }
+body { font: 14px/1.5 Arial, "Microsoft YaHei", sans-serif; color: #171717; }
+.content-box { width: 900px; height: 600px; border: 0; }
+#canvas { width: 900px; height: 600px; margin: 0; border: 0; }
+#js-startGame-btn { position: absolute; left: 350px; top: 235px; z-index: 10; border: 0; padding: 12px 28px; background: #002fa7; color: white; cursor: pointer; font: 600 18px/1.4 Arial, sans-serif; }
+#js-startGame-btn:disabled { cursor: wait; opacity: .7; }
+.cards-list { left: 16px; top: 8px; width: 312px; padding: 0; margin: 0; list-style: none; white-space: nowrap; }
+.cards-list li { display: block; float: left; width: 104px; margin: 0; }
+.cards-list .cards-item { display: block; float: none; width: 100px; height: 60px; border: 0; padding: 0; background: transparent; }
+.cards-item[aria-pressed="true"] { outline: 3px solid #002fa7; outline-offset: -3px; }
+.cards-item:focus-visible { outline: 3px solid #002fa7; }
+.cards-list .cards-item .card-intro { left: 0; top: 64px; width: 220px; padding: 8px; background: #fff; border: 1px solid #bfc5cf; font: 14px/1.5 Arial, sans-serif; pointer-events: none; }
+#round-status { position: absolute; top: 12px; left: 520px; padding: 6px 10px; background: rgba(255,255,255,.94); margin: 0; pointer-events: none; }
+#round-result { position: absolute; top: 235px; left: 180px; width: 490px; z-index: 101; padding: 18px 24px; border: 2px solid #002fa7; background: rgba(255,255,255,.97); color: #002fa7; font-size: 22px; margin: 0; box-shadow: 0 8px 24px #16284926; pointer-events: none; }
+#round-result[data-outcome="lose"] { border-color: #bc2434; color: #9b1927; }
+#round-result p { margin: 8px 0 0; font-size: 14px; color: #273342; }
+#sound-toggle { position: absolute; right: 20px; top: 52px; z-index: 103; padding: 4px 8px; border: 1px solid #7d8ba3; background: rgba(255,255,255,.95); color: #243653; font: 12px/1.5 Arial, "Microsoft YaHei", sans-serif; cursor: pointer; }
+#sound-toggle:focus-visible { outline: 3px solid #002fa7; outline-offset: 2px; }
+#sound-status { position: absolute; right: 20px; top: 79px; z-index: 104; max-width: 270px; padding: 4px 7px; background: #fff4dd; color: #6a4610; font-size: 12px; pointer-events: none; margin: 0; }
+#phase-banner { position: absolute; top: 54px; left: 520px; max-width: 250px; padding: 3px 8px; background: rgba(0,47,167,.92); color: #fff; font-size: 12px; pointer-events: none; margin: 0; }
+#danger-status { position: absolute; left: 160px; bottom: 31px; padding: 3px 10px; background: rgba(155,25,39,.94); color: #fff; font-weight: 600; font-size: 13px; pointer-events: none; margin: 0; }
+#cart-status { position: absolute; left: 408px; top: 54px; max-width: 104px; padding: 3px 5px; background: rgba(255,244,199,.96); color: #604200; font-size: 11px; pointer-events: none; margin: 0; }
+@media (prefers-reduced-motion: reduce) { #round-result, #phase-banner, #danger-status, #cart-status { animation: none !important; transition: none !important; } }
+.instructions { position: absolute; left: 150px; bottom: 4px; padding: 3px 8px; background: rgba(255,255,255,.94); font-size: 12px; pointer-events: none; margin: 0; }
+.sun-img { pointer-events: none; }
+[hidden] { display: none !important; }
+#asset-issues { position: absolute; left: 155px; right: 12px; top: 145px; max-height: 140px; overflow: auto; z-index: 110; padding: 8px 12px; border: 1px solid #bc2434; background: rgba(255,255,255,.96); font-size: 12px; }
+#asset-issue-list { margin: 4px 0 8px; padding-left: 20px; overflow-wrap: anywhere; }
+#asset-issue-list li { line-height: 1.5; margin: 2px 0; }
+#asset-retry { padding: 5px 10px; cursor: pointer; }
+/* The trusted iframe contains only the seed tray; the real page is the field. */
+.page-surface { height:126px;background:transparent;color:#ffebaf; }
+.page-surface::before { content:"";position:absolute;inset:0 0 2px;background:#48301d;border:2px solid #9f7042;border-radius:9px;box-sizing:border-box; }
+.page-surface::after { content:"";position:absolute;left:0;top:0;width:630px;height:123px;background:url(assets/ui/seed-bank.png) left top/630px 123px no-repeat;pointer-events:none; }
+.page-surface .content-box { position:absolute;left:-10000px;top:0; }
+.page-surface #canvas { position:static; }
+.page-surface .cards-list { display:block!important;left:112px;top:12px;width:504px;z-index:3; }
+.page-surface .cards-list li { width:168px; }
+.page-surface .cards-list .cards-item { width:148px;height:89px;background-size:148px 89px!important;background-repeat:no-repeat!important;filter:drop-shadow(0 3px 2px #20130588);border-radius:6px; }
+.page-surface .cards-item[aria-pressed="true"] { outline:4px solid #ffed77;outline-offset:2px; }
+.page-surface .cards-item::after { content:attr(data-cost);position:absolute;right:16px;bottom:4px;color:#3a311a;font:bold 18px Arial;background:#f8edc7;padding:0 4px; }
+.page-surface .cards-list .cards-item .card-intro { display:block;position:absolute;left:0;top:92px;width:148px;padding:0;background:transparent;border:0;color:#ffebad;font:600 13px/1.3 Arial,"Microsoft YaHei",sans-serif;text-shadow:1px 1px #342210;text-align:center; }
+.page-surface #js-startGame-btn { left:651px;top:10px;width:228px;height:43px;padding:5px 15px;border:0;border-radius:5px;background:url(assets/ui/stone-button.png) left center/200% 100% no-repeat #b5d8e0;color:#193b52;text-shadow:0 1px #fff0b7;font-size:21px; }
+.page-surface #js-startGame-btn:hover { background-position:right center; }
+.page-surface #round-status,.page-surface #round-result,.page-surface #phase-banner,.page-surface #danger-status,.page-surface #cart-status,.page-surface .instructions,.page-surface .systemSun { display:none!important; }
+.page-surface #sound-toggle { right:20px;top:61px;background:#d5be8d;color:#3b2c17;border:1px solid #a17a43;border-radius:4px;padding:3px 7px;font-size:12px; }
+.page-surface #sound-status { right:12px;top:99px;max-width:210px;font-size:11px; }
+.page-surface #page-sun { position:absolute;left:10px;top:9px;width:86px;height:105px;margin:0;z-index:3;color:#312711;text-align:center;box-sizing:border-box;background:transparent; }
+.page-surface #page-sun strong { display:block;position:absolute;left:0;top:77px;width:86px;font:bold 28px/26px Arial;background:#f6e3ad;border-radius:2px; }
+.page-surface #page-sun small { position:absolute;left:0;top:61px;width:86px;font:10px/12px Arial,"Microsoft YaHei",sans-serif;color:#ffedb7;text-shadow:1px 1px #38260e; }
+.page-surface #asset-issues { left:635px;right:8px;width:auto;top:0;max-height:122px;font-size:10px; }
+.page-surface #asset-issues summary { cursor:pointer; }
+.page-surface #asset-issues:not([open]) { top:100px;padding:2px 6px;max-height:22px;font-size:10px; }
+.page-surface .cards-item[data-guide=true] { box-shadow:0 0 0 2px #ffde62; }
+#music-controls { position:absolute;left:650px;top:61px;width:138px;display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:10px;color:#ffedb7; }
+#music-name { flex-basis:100%;line-height:12px;order:3;margin-top:4px; }
+#music-toggle { font:12px Arial,"Microsoft YaHei",sans-serif;padding:3px 5px;background:#d5be8d;color:#3b2c17;border:1px solid #a17a43;border-radius:4px;cursor:pointer; }
+#music-controls input { width:57px;margin:0;accent-color:#cfbb5c; }
+
+/* Keep recovery reachable inside the 126px tray; scroll the file list only. */
+.page-surface #asset-issues { color:#382a19;background:#f5e8c5;overflow:hidden; }
+.page-surface #asset-issue-list { max-height:50px;overflow:auto;margin:4px 0;padding-left:6px; }
+.page-surface #asset-retry { display:block;position:relative;margin-top:3px;padding:4px 8px;background:#d4bd84;color:#382a19;border:1px solid #967643;border-radius:3px;font-size:11px;line-height:14px; }
+
+/* Compact, seven-seed tray. Audio occupies only its disclosure until opened. */
+.page-surface { height:88px; }
+.page-surface::before { border-radius:0 0 9px 9px; }
+.page-surface::after { width:814px;height:86px;background-size:814px 86px; }
+.page-surface .cards-list { left:89px;top:6px;width:714px; }
+.page-surface .cards-list li { width:102px; }
+.page-surface .cards-list .cards-item { width:100px;height:60px;background-size:100px 60px!important; }
+.page-surface .cards-item::after { right:9px;bottom:3px;font-size:13px;padding:0 3px; }
+.page-surface .cards-list .cards-item .card-intro { top:63px;width:100px;font-size:12px;line-height:15px; }
+.page-surface #page-sun { left:9px;top:3px;width:67px;height:79px; }
+.page-surface #page-sun strong { top:50px;width:67px;font:bold 23px/26px Arial; }
+.page-surface #page-sun small { top:36px;width:67px;font-size:9px; }
+.page-surface #js-startGame-btn { left:812px;top:8px;width:80px;height:35px;font-size:13px; }
+.page-surface #audio-settings { position:absolute;left:814px;top:47px;width:78px;z-index:103;color:#f6e3ad;font:12px/24px Arial,'Microsoft YaHei',sans-serif; }
+.page-surface #audio-settings summary { cursor:pointer;text-align:center;list-style:none;border:1px solid #a5834e;border-radius:4px;background:#5b4026; }
+.page-surface #audio-settings[open] { left:650px;width:238px;top:3px;height:79px;background:#47321f;border-radius:5px; }
+.page-surface #audio-settings[open] summary { height:21px;line-height:21px; }
+.page-surface #music-controls { position:absolute;left:5px;top:31px;width:153px;gap:5px; }
+.page-surface #music-name { display:none; }
+.page-surface #music-controls input { width:70px; }
+.page-surface #sound-toggle { right:5px;top:31px; }
+.page-surface #sound-status { top:57px;right:4px;font-size:10px; }
+.page-surface #sound-level { position:absolute;left:5px;top:55px;width:151px;display:flex;align-items:center;gap:7px;font:12px/24px Arial,'Microsoft YaHei',sans-serif; }
+.page-surface #sound-volume { width:110px;min-width:0;accent-color:#c4b458; }
+.page-surface #sound-preview { position:absolute;right:5px;top:55px;width:70px;padding:2px 3px;font:12px/19px Arial,'Microsoft YaHei',sans-serif;border:1px solid #a5834e;border-radius:3px;background:#91bcca;color:#173950;cursor:pointer; }
+.page-surface #sound-preview:disabled { opacity:.5;cursor:default; }
+.page-surface #sound-status:not([hidden]) { top:52px;left:3px;right:3px;line-height:14px; }
+.page-surface #asset-issues { left:646px;max-height:86px; }
+.page-surface #asset-issue-list { max-height:28px; }
+.page-surface #asset-issues:not([open]) { top:4px; }
+
+/* Art + cost at rest; native hover titles and keyboard labels provide names. */
+.page-surface .cards-list .cards-item .card-intro { top:67px;font-size:11px;line-height:14px;opacity:0; }
+.page-surface.tray-focused .cards-list .cards-item:focus-visible .card-intro { opacity:1; }
+.page-surface .cards-item[data-cooling=true]::before { content:"";position:absolute;left:4px;right:4px;top:62px;height:3px;border-radius:2px;background:linear-gradient(to right,#c7d46b calc(var(--cooldown-ready,0)*100%),#302518 0);box-shadow:0 0 0 1px #ae895a; }
+.page-surface #page-sun small { display:none; }
+.page-surface #audio-settings summary img { display:none;width:19px;height:19px;vertical-align:middle;filter:brightness(0) saturate(100%) invert(87%) sepia(33%) saturate(446%) hue-rotate(349deg) brightness(105%); }
+.page-surface #audio-settings summary.icon-ready img { display:inline-block; }
+.page-surface #audio-settings:not([open]) summary.icon-ready span { display:none; }
+.page-surface #audio-settings[open] summary span { margin-left:6px; }
+
+/* Crop to the wood-only part of the original tray; never stretch its sun. */
+.page-surface::after { width:900px;height:88px;background-size:1128px 88px;background-position:right top; }
+.page-surface #page-sun { left:12px;top:2px;width:88px;height:80px; }
+.page-surface #page-sun::before { content:"";position:absolute;top:2px;left:21px;width:46px;height:46px;background:url(assets/sun.gif) center/contain no-repeat; }
+.page-surface #page-sun strong { left:0;top:51px;width:88px;text-align:center;font:bold 24px/26px Arial; }
+.page-surface .cards-list { left:116px;top:6px;width:770px; }
+.page-surface .cards-list li { width:110px; }
+.page-surface #audio-settings { display:none; }
+.page-surface #js-startGame-btn { left:371px;top:22px;width:158px;height:40px;z-index:104;font-size:17px;box-shadow:0 3px 18px #201406aa; }

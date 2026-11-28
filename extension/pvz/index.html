@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiliMash 珊瑚塔防 防线挑战</title>
+<link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="embed.css">
+</head><body>
+<button id="js-startGame-btn" type="button" disabled>正在加载本地素材…</button>
+<details id="asset-issues" open hidden><summary>素材缺失或加载异常</summary><ul id="asset-issue-list"></ul><button id="asset-retry" type="button">重试素材加载</button></details>
+<p id="round-status" role="status">5 条战线 · 9 列 · 正在准备关卡</p>
+<section id="round-result" role="status" hidden></section>
+<details id="audio-settings"><summary aria-label="声音" title="声音：音乐与音效设置"><img src="assets/ui/icons/volume-2.svg" alt=""><span>声音</span></summary><button id="sound-toggle" type="button" aria-pressed="false" aria-label="静音">音效：开</button>
+<p id="sound-status" role="status" hidden></p>
+<label id="sound-level">音效 <input id="sound-volume" type="range" min="0" max="100" value="60" aria-label="音效音量"></label>
+<button id="sound-preview" type="button" title="只播放命中声音，不改变游戏">试听命中</button>
+</details>
+<p id="phase-banner" role="status" hidden></p>
+<p id="danger-status" role="status" hidden></p>
+<p id="cart-status" role="status" hidden></p>
+<div class="content-box"><canvas id="canvas" width="900" height="600" aria-label="五行九列部署区"></canvas></div>
+<ul class="cards-list">
+<li><button type="button" class="cards-item" data-section="sunflower" aria-label="潮灯，50能量珠，冷却5秒"><span class="card-intro">潮灯 · 50 能量珠 · 冷却 5 秒</span></button></li>
+<li><button type="button" class="cards-item" data-section="peashooter" aria-label="脉冲塔，100能量珠，冷却7秒"><span class="card-intro">脉冲塔 · 100 能量珠 · 冷却 7 秒</span></button></li>
+<li><button type="button" class="cards-item" data-section="wallnut" aria-label="晶盾，50能量珠，冷却12秒"><span class="card-intro">晶盾 · 50 能量珠 · 冷却 12 秒</span></button></li>
+<li><button type="button" class="cards-item" data-section="repeater" aria-label="双流塔，150能量珠，冷却10秒"><span class="card-intro">双流塔</span></button></li>
+<li><button type="button" class="cards-item" data-section="cherrybomb" aria-label="潮汐雷，250能量珠，冷却25秒"><span class="card-intro">潮汐雷</span></button></li>
+<li><button type="button" class="cards-item" data-section="gatlingpea" aria-label="四管炮，200能量珠，冷却15秒"><span class="card-intro">四管炮</span></button></li>
+<li><button type="button" class="cards-item" data-section="chomper" aria-label="漩涡阱，200能量珠，冷却15秒"><span class="card-intro">漩涡阱</span></button></li>
+</ul>
+<p class="instructions">点装置，再点格子部署 · 潮灯生产能量珠 · 脉冲塔保护同行视频 · 应急艇每行一次</p>
+<img class="sun-img systemSun" alt="" aria-hidden="true">
+<script src="levels.js"></script><script src="mode.js"></script><script src="js/common.js"></script><script src="assets.js"></script><script src="js/scene.js"></script>
+<script src="presentation.js"></script>
+<script src="js/game.js"></script><script src="web-economy.js"></script><script src="page-events.js"></script><script src="bridge.js"></script><script src="js/main.js"></script>
+<script src="surface-protocol.js"></script><script src="garden-tools.js"></script><script src="guide.js"></script><script src="sun-collection.js"></script><script src="page-surface.js"></script><script src="music.js"></script>
+<script src="audio-controls.js"></script>
+<script src="bootstrap.js"></script>
+</body></html>

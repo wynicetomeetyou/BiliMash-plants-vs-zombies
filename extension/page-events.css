@@ -1,0 +1,20 @@
+/* Loaded inside the extension shadow root. Real Bilibili selectors are never styled here. */
+.page-event-object{position:fixed;inset:0;z-index:6;pointer-events:none;font:600 11px/1.4 "Microsoft YaHei",Arial,sans-serif;color:#f8edd0}
+.page-event-object [hidden],.page-event-object[hidden],.page-event-support[hidden],.page-event-task-result[hidden]{display:none!important}
+.page-event-object>img,.page-event-label,.page-event-notice,.page-event-rescue,.page-event-trap,.page-event-wilt{position:fixed;box-sizing:border-box}
+.page-event-zombie{width:166px;height:144px;object-fit:contain;filter:drop-shadow(0 3px 2px #16221080)}
+.page-event-plant{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 3px 2px #16221060)}
+.page-event-cherry{width:90px;height:90px;object-fit:contain;z-index:2}
+.page-event-rescue,.page-event-trap{display:flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 3px;border:1px solid #e7ce7d;border-radius:8px;background:#fff9e7;color:#49391a;font:700 12px/1.2 "Microsoft YaHei",Arial,sans-serif;box-shadow:0 2px 8px #16221035;pointer-events:auto;cursor:pointer}
+.page-event-rescue img{width:29px;height:27px;object-fit:contain}.page-event-trap img{width:35px;height:35px;object-fit:contain}
+.page-event-rescue:hover,.page-event-trap:hover{background:#fff2bd}.page-event-rescue:focus-visible,.page-event-trap:focus-visible{outline:3px solid #ffba37;outline-offset:3px}
+.page-event-rescue:disabled,.page-event-trap:disabled{opacity:.62;cursor:not-allowed}
+.page-event-trap{border:2px dashed #fff0aa;background:#4a6723;color:white;box-shadow:0 0 0 4px #7ca73d60;min-width:104px}
+.page-event-trap:hover{background:#627f35}.page-event-trap:disabled{box-shadow:none}
+.page-event-label{max-width:175px;padding:2px 5px;border-radius:4px;background:#384429e8;white-space:nowrap;font-size:10px}
+.page-event-notice{max-width:185px;padding:4px 7px;border-radius:5px;color:#fff8de;background:#8d4523;font-size:11px;box-shadow:0 2px 4px #0002}
+.page-event-wilt{border-bottom:7px dashed #725025;border-radius:0 0 25% 15%;background:linear-gradient(0deg,#7753184a,transparent 38%);pointer-events:none}
+.page-event-task-badge{position:absolute;right:6px;top:6px;padding:2px 6px;border:1px solid #e8cb7c;border-radius:4px;background:#514a24e8;color:#fff0b8;font:600 10px/1.5 "Microsoft YaHei",Arial,sans-serif;pointer-events:none}
+.page-event-task-result{margin:0;padding:4px 12px;border-top:1px solid #8e9b6d;background:#edf3dd;color:#3c5123;font:600 12px/1.6 "Microsoft YaHei",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;pointer-events:none}
+.page-event-support{position:fixed;z-index:3;height:0;border-top:4px dotted #76b747;filter:drop-shadow(0 1px 1px #efffc5);transform-origin:0 50%;pointer-events:none;opacity:.8}
+@media(prefers-reduced-motion:reduce){.page-event-object img{filter:none}.page-event-support{opacity:.45}}
