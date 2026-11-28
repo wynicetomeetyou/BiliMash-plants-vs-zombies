@@ -24,14 +24,14 @@
   function exitGame() { clearGame(); if (!runtimeReady()) return; if (isHomepage()) showEntry(); else unmount(); }
   function showEntry() {
     if (!shadow || shadow.querySelector('.entry')) return;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'entry'; b.textContent = '进入珊瑚塔防'; b.onclick = () => enterGame(); shadow.append(b);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'entry'; b.textContent = '进入植物大战僵尸风塔防'; b.onclick = () => enterGame(); shadow.append(b);
   }
   function enterGame(manual = false) {
     if (!runtimeReady()) return;
     if (game || !isHomepage()) return;
     shadow.querySelector('.entry')?.remove();
     yard = BiliMashYardScene.create();
-    game = document.createElement('section'); game.className = 'game'; game.id = 'bilimash-game'; game.setAttribute('aria-label', 'BiliMash 珊瑚塔防 首页保卫战'); shadow.append(game);
+    game = document.createElement('section'); game.className = 'game'; game.id = 'bilimash-game'; game.setAttribute('aria-label', 'BiliMash 植物大战僵尸风塔防 首页保卫战'); shadow.append(game);
     const setup = document.createElement('div'); setup.className = 'native-setup'; game.append(setup);
     const intro = document.createElement('p'); intro.textContent = '保卫首页 · 视频保持原位，装置在封面上抵挡潜航器。失守的那张视频会暂时消失，退出全部恢复。'; setup.append(intro);
     picker = BiliMashCardPicker.create({ container: setup, overlayRoot: shadow, autoProbe: false });

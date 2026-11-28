@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "BiliMash · 珊瑚塔防",
-  "version": "1.0.0",
+  "name": "BiliMash · 植物大战僵尸风塔防",
+  "version": "1.0.1",
   "description": "在 B 站首页部署珊瑚装置、采集能量珠，守护五张推荐视频。",
   "minimum_chrome_version": "120",
   "icons": {
@@ -73,5 +73,5 @@
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self'; media-src 'self'; base-uri 'none'"
   },
-  "short_name": "珊瑚塔防"
+  "short_name": "植物大战僵尸风塔防"
 }

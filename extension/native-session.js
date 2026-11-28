@@ -33,7 +33,7 @@
     button('更换视频', onReset); button('一键恢复B站', onRestore); button('退出游戏', onRestore);
     bar.hidden = true;
     const viewport = document.createElement('div'); viewport.className = 'native-engine-controls';
-    const iframe = document.createElement('iframe'); iframe.title = 'BiliMash 珊瑚塔防';
+    const iframe = document.createElement('iframe'); iframe.title = 'BiliMash 植物大战僵尸风塔防';
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin'); iframe.referrerPolicy = 'no-referrer';
     iframe.src = chrome.runtime.getURL('pvz/index.html') + '?level=' + levelId + '&surface=page#' + session;
     viewport.append(iframe); controls.append(bar, viewport); container.append(controls);

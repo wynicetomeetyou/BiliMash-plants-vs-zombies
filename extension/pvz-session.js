@@ -3,7 +3,7 @@
   if (globalThis.BiliMashPvZSession) return;
   function create({ container, overlayRoot, adapter, videos, levelId = 'basic', onRestart, onReset, onRestore, onChangeLevel }) {
     const level = typeof levelId === 'string' && Object.hasOwn(globalThis.BiliMashLevels || {}, levelId) ? globalThis.BiliMashLevels[levelId] : null;
-    if (!level) throw new Error('不支持的珊瑚塔防关卡。');
+    if (!level) throw new Error('不支持的植物大战僵尸风塔防关卡。');
     if (!Array.isArray(videos) || videos.length !== 5 || videos.some(record => typeof record?.id !== 'string' || !/^BV[1-9A-HJ-NP-Za-km-z]{10}$/.test(record.id)) || new Set(videos.map(record => record.id)).size !== 5) {
       throw new Error('五行战场需要五张不同的真实视频卡片。');
     }
@@ -18,7 +18,7 @@
     const status = document.createElement('p');
     status.className = 'pvz-status';
     status.setAttribute('role', 'status');
-    status.textContent = '正在加载珊瑚塔防…';
+    status.textContent = '正在加载植物大战僵尸风塔防…';
     const restart = document.createElement('button');
     restart.type = 'button';
     restart.textContent = levelId === 'challenge' ? '重新挑战' : '重新开始';
@@ -82,7 +82,7 @@
     const viewport = document.createElement('div');
     viewport.className = 'pvz-viewport';
     const iframe = document.createElement('iframe');
-    iframe.title = 'BiliMash 珊瑚塔防';
+    iframe.title = 'BiliMash 植物大战僵尸风塔防';
     iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin');
     iframe.referrerPolicy = 'no-referrer';
     iframe.src = chrome.runtime.getURL('pvz/index.html') + '?level=' + levelId + '#' + session;
